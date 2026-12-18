@@ -125,7 +125,7 @@ export const achievements: readonly HighlightItem[] = [
     stat: "Ranked 3rd",
     role: "Hackathon",
     title: "IIIT Una Hackathon",
-    detail: "Auto-Triage Maintenance Portal: An AI-powered web/WhatsApp portal that turns resident photo reports into prioritized, deduplicated maintenance tickets with live SLA tracking and a heat map.",
+    detail: "Auto-Triage Maintenance Portal: A smart web portal that turns resident photo reports into prioritized, duplicate-free repair tickets with live tracking.",
   },
 ];
 
