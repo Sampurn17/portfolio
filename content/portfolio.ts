@@ -107,10 +107,9 @@ export const leadership: readonly HighlightItem[] = [
 
 export const achievements: readonly HighlightItem[] = [
   {
-    role: "Hackathon",
-    title: "3rd Place",
-    // Add what you built for the hackathon here.
-    detail: "IIIT Una intra college hackathon, 2024.",
+    role: "Problem Solving",
+    title: "400+ DSA problems",
+    detail: "Solved on LeetCode.",
   },
   {
     role: "Hackathon",
@@ -118,9 +117,10 @@ export const achievements: readonly HighlightItem[] = [
     detail: "Reached Round 2, top 26%.",
   },
   {
-    role: "Problem Solving",
-    title: "400+ DSA problems",
-    detail: "Solved on LeetCode.",
+    role: "Hackathon",
+    title: "3rd Place",
+    // Add what you built for the hackathon here.
+    detail: "IIIT Una intra college hackathon, 2024.",
   },
 ];
 
