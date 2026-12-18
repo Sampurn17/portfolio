@@ -87,6 +87,7 @@ export const experience = [
 ] as const;
 
 export type HighlightItem = {
+  stat: string;
   role: string;
   title: string;
   detail: string;
@@ -94,33 +95,38 @@ export type HighlightItem = {
 
 export const leadership: readonly HighlightItem[] = [
   {
+    stat: "120+",
     role: "Event Coordinator",
     title: "Innovation Expo",
-    detail: "Project exhibition. 120+ online registrations, 60+ participants in the offline round (20+ school students, plus teams from other colleges).",
+    detail: "Online registrations, 60+ offline participants, 20+ school students.",
   },
   {
+    stat: "200+",
     role: "Event Coordinator",
     title: "Ard-win-o",
-    detail: "Arduino debugging contest. Coordinated 200+ participants across multiple rounds.",
+    detail: "Arduino debugging contest across multiple rounds.",
   },
 ];
 
 export const achievements: readonly HighlightItem[] = [
   {
+    stat: "400+",
     role: "Problem Solving",
-    title: "400+ DSA problems",
+    title: "DSA problems",
     detail: "Solved on LeetCode.",
   },
   {
+    stat: "Top 26%",
     role: "Hackathon",
     title: "Adobe University Hackathon",
-    detail: "Reached Round 2, top 26%.",
+    detail: "Reached Round 2.",
   },
   {
+    stat: "3rd",
     role: "Hackathon",
-    title: "3rd Place",
     // Add what you built for the hackathon here.
-    detail: "IIIT Una intra college hackathon, 2024.",
+    title: "IIIT Una intra college hackathon",
+    detail: "2024.",
   },
 ];
 

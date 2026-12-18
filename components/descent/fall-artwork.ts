@@ -16,6 +16,10 @@ export const poses = [
   { name: "bank", src: "/images/sampurn-bank.png", head: 0.42, hand: [0.048, 0.46], string: 61, swing: -16 },
   { name: "tumble", src: "/images/sampurn-tumble.png", head: 0.75, hand: [0.90, 0.50], string: 50, swing: 15 },
   { ...spaceGlide, src: "/images/sampurn-glide-shout.png", swing: 9 },
+  { name: "bank", src: "/images/sampurn-bank.png", head: 0.42, hand: [0.048, 0.46], string: 61, swing: 12 },
+  { name: "roll", src: "/images/sampurn-roll.png", head: 0.67, hand: [0.107, 0.398], string: 73, swing: -10 },
+  { name: "tumble", src: "/images/sampurn-tumble.png", head: 0.75, hand: [0.90, 0.50], string: 50, swing: -12 },
+  { ...spaceGlide, src: "/images/sampurn-glide-shout.png", swing: 7 },
   { name: "landing", src: "/images/sampurn-landing.png", head: 0.53, hand: [0.052, 0.35], string: 45, swing: -25 },
 ] as const;
 export const expressionScale = { seated: 0, release: 0.10, glide: 0, roll: 0.13, bank: 0.15, tumble: 0.07, landing: 0 };

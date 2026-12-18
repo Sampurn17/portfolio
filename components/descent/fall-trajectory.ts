@@ -52,7 +52,7 @@ export function glide(beats: Beat[], scroll: number): Pose {
 type FlightLayout = {
   rect: DOMRectReadOnly;
   floor: DOMRectReadOnly;
-  sectionTops: { about: number; work: number; experience: number; contact: number };
+  sectionTops: { about: number; work: number; experience: number; leadership?: number; achievements?: number; contact: number };
   routeBounds?: { start: number; end: number };
   viewportWidth: number;
   viewportHeight: number;
@@ -96,35 +96,64 @@ export function createFallTrajectory({
   add(0, seatX, seatBottom, 1, 0);
   add(42, seatX, seatBottom - 42, 1, 0);
   add(118, seatX + viewportWidth * 0.055, seatBottom - 63, 0.88, -10);
-  add(aboutBeat,
+
+  let weaveStep = 0;
+  const addWeave = (at: number, x: number, y: number, scale: number, angle: number) => {
+    const prev = beats.at(-1);
+    const maxGap = viewportHeight * 0.9;
+    const step = viewportHeight * 0.8;
+    if (prev && at - prev.scroll > maxGap) {
+      const count = Math.floor((at - prev.scroll) / step);
+      for (let i = 1; i <= count; i++) {
+        const s = mix(prev.scroll, at, i / (count + 1));
+        const even = weaveStep % 2 === 0;
+        const wx = viewportWidth * (mobile ? (even ? 0.85 : 0.5) : (even ? 0.82 : 0.35));
+        const wy = viewportHeight * (0.35 + ((weaveStep % 3) * 0.12));
+        const wScale = airScale * (even ? 1.02 : 0.96);
+        const wAngle = even ? -12 : 12;
+        weaveStep++;
+        add(s, wx, wy, wScale, wAngle);
+      }
+    }
+    add(at, x, y, scale, angle);
+  };
+
+  addWeave(aboutBeat,
     viewportWidth * (mobile ? 0.87 : 0.81), viewportHeight * (mobile ? 0.57 : 0.69), airScale * 1.12, -13);
-  add(workBeat, viewportWidth * 0.89, viewportHeight * (mobile ? 0.34 : 0.42), airScale * 1.05, 10);
-  add(mix(workBeat, experienceBeat, 0.56),
-    viewportWidth * 0.90, viewportHeight * (mobile ? 0.42 : 0.48), airScale * 1.02, -4);
-  add(experienceBeat,
+  addWeave(workBeat, viewportWidth * 0.89, viewportHeight * (mobile ? 0.34 : 0.42), airScale * 1.05, 10);
+  addWeave(experienceBeat,
     viewportWidth * (mobile ? 0.91 : 0.87), viewportHeight * 0.53, airScale * 0.98, -12);
-  add(Math.min(contactBeat, approachAt - 72),
+  if (sectionTops.leadership !== undefined) {
+    addWeave(Math.min(sectionTops.leadership - viewportHeight * 0.25, approachAt - 120),
+      viewportWidth * (mobile ? 0.5 : 0.35), viewportHeight * 0.44, airScale * 1.03, 12);
+  }
+  if (sectionTops.achievements !== undefined) {
+    addWeave(Math.min(sectionTops.achievements - viewportHeight * 0.25, approachAt - 90),
+      viewportWidth * (mobile ? 0.85 : 0.82), viewportHeight * 0.5, airScale * 0.99, -12);
+  }
+  addWeave(Math.min(contactBeat, approachAt - 72),
     viewportWidth * (mobile ? 0.82 : 0.58), viewportHeight * 0.51, airScale * 1.04, 14);
   add(approachAt, floorX + (mobile ? 22 : 38),
     Math.min(viewportHeight * 0.53, floorY - impactAt - 54), landingScale * 0.92, -9);
+
+  const airPoseCount = poses.length - 2;
+  const airStart = 120;
+  const airEnd = Math.max(airStart + 100, impactAt - 40);
+  const cues: Cue[] = [
+    { start: 42, end: 116 },
+    ...Array.from({ length: airPoseCount - 1 }, (_, i) => {
+      const mid = mix(airStart, airEnd, (i + 1) / airPoseCount);
+      const half = Math.max(12, (airEnd - airStart) / (airPoseCount * 2.6));
+      return { start: mid - half, end: mid + half };
+    }),
+    { start: impactAt - 9, end: impactAt + 9 },
+  ];
 
   return {
     width: rect.width, height: rect.height, viewportWidth, viewportHeight,
     lightweightArtwork: mobile || coarsePointer,
     beats, floor: floorY, approach: beats[beats.length - 1],
     impact: { scroll: impactAt, x: floorX, y: floorY - impactAt, scale: landingScale, angle: 0 },
-    // Pose cues follow section positions on resize.
-    cues: [
-      { start: 42, end: 116 },
-      { start: Math.max(145, aboutBeat * 0.34), end: Math.max(210, aboutBeat * 0.70) },
-      { start: mix(aboutBeat, workBeat, 0.62), end: mix(aboutBeat, workBeat, 0.78) },
-      { start: mix(workBeat, experienceBeat, 0.21), end: mix(workBeat, experienceBeat, 0.39) },
-      { start: mix(workBeat, experienceBeat, 0.64), end: mix(workBeat, experienceBeat, 0.83) },
-      { start: mix(routeStart, routeEnd, 0.24), end: mix(routeStart, routeEnd, 0.35) },
-      { start: mix(routeStart, routeEnd, 0.41), end: mix(routeStart, routeEnd, 0.49) },
-      { start: mix(routeStart, routeEnd, 0.64), end: mix(routeStart, routeEnd, 0.75) },
-      // Airborne poses switch at the midpoint of each cue.
-      { start: impactAt - 9, end: impactAt + 9 },
-    ],
+    cues,
   };
 }

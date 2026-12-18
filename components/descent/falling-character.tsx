@@ -35,6 +35,8 @@ export function FallingCharacter() {
     const about = document.getElementById("about");
     const work = document.getElementById("work");
     const experience = document.getElementById("experience");
+    const leadership = document.getElementById("leadership");
+    const achievements = document.getElementById("achievements");
     const contact = document.getElementById("contact");
     const landing = contact?.querySelector<HTMLElement>(".fall-landing");
     const ground = landing?.querySelector<HTMLElement>(".fall-ground");
@@ -112,6 +114,8 @@ export function FallingCharacter() {
           about: documentTop(about),
           work: documentTop(work),
           experience: documentTop(experience),
+          leadership: leadership ? documentTop(leadership) : undefined,
+          achievements: achievements ? documentTop(achievements) : undefined,
           contact: documentTop(contact),
         },
         routeBounds,
