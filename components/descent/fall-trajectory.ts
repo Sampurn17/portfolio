@@ -82,7 +82,7 @@ export function createFallTrajectory({
   const workBeat = sectionTops.work - viewportHeight * 0.18;
   const experienceBeat = Math.min(sectionTops.experience - viewportHeight * 0.19, (routeBounds?.start ?? Infinity) - 70, approachAt - 170);
   const routeStart = routeBounds?.start ?? experienceBeat;
-  const routeEnd = routeBounds?.end ?? approachAt;
+  const routeEnd = Math.max(routeBounds?.end ?? approachAt, sectionTops.contact - viewportHeight * 0.45);
   const contactBeat = Math.max(sectionTops.contact - viewportHeight * 0.52, (routeBounds?.end ?? -Infinity) + 45);
   const beats: Beat[] = [];
 

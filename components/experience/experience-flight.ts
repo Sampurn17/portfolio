@@ -1,6 +1,10 @@
 import { experiencePath, experiencePathSize, experienceWaypoints, mobileRouteInset } from "./experience-path";
 
-export function createExperienceFlight(map: HTMLElement) {
+export function createExperienceFlight(
+  map: HTMLElement,
+  waypoints: readonly { x: number; y: number }[] = experienceWaypoints,
+  pathSize: { width: number; height: number } = experiencePathSize,
+) {
   const svg = map.querySelector<SVGSVGElement>(".experience-map-svg");
   const track = svg?.querySelector<SVGPathElement>(".experience-track");
   const reveal = svg?.querySelector<SVGPathElement>(".experience-route-reveal");
@@ -11,7 +15,7 @@ export function createExperienceFlight(map: HTMLElement) {
 
   const stops = [...map.querySelectorAll("[data-flight-stop]")];
   const mobileLayout = window.matchMedia("(max-width: 760px)");
-  const waypointProgress = experienceWaypoints.map(({ y }) => y / experiencePathSize.height);
+  const waypointProgress = waypoints.map(({ y }) => y / pathSize.height);
   const routeProgress = [0, ...waypointProgress, 1];
   let width = 0;
   let height = 0;
@@ -52,9 +56,9 @@ export function createExperienceFlight(map: HTMLElement) {
       samples = Array.from({ length: sampleCount + 1 }, (_, index) =>
         track.getPointAtLength(index * pathLength / sampleCount),
       );
-      stopDistances = experienceWaypoints.map((waypoint) => {
-        const x = mobile ? width - mobileRouteInset : waypoint.x * width / experiencePathSize.width;
-        const y = waypoint.y * height / experiencePathSize.height;
+      stopDistances = waypoints.map((waypoint) => {
+        const x = mobile ? width - mobileRouteInset : waypoint.x * width / pathSize.width;
+        const y = waypoint.y * height / pathSize.height;
         let closest = 0;
         let gap = Infinity;
         samples.forEach((sample, index) => {

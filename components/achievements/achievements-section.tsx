@@ -21,7 +21,7 @@ export function AchievementsSection() {
   useEffect(() => {
     const map = mapRef.current;
     if (!map || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const flight = createExperienceFlight(map);
+    const flight = createExperienceFlight(map, waypoints, { width, height });
     if (!flight) return;
 
     const sync = () => {
