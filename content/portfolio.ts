@@ -113,7 +113,7 @@ export const achievements: readonly HighlightItem[] = [
     stat: "400+",
     role: "Problem Solving",
     title: "DSA problems",
-    detail: "Solved on LeetCode.",
+    detail: "Solved on LeetCode and GeeksforGeeks.",
   },
   {
     stat: "Top 26%",
@@ -122,11 +122,10 @@ export const achievements: readonly HighlightItem[] = [
     detail: "Reached Round 2.",
   },
   {
-    stat: "3rd",
+    stat: "Ranked 3rd",
     role: "Hackathon",
-    // Add what you built for the hackathon here.
-    title: "IIIT Una intra college hackathon",
-    detail: "2024.",
+    title: "IIIT Una Hackathon",
+    detail: "Auto-Triage Maintenance Portal: An AI-powered web/WhatsApp portal that turns resident photo reports into prioritized, deduplicated maintenance tickets with live SLA tracking and a heat map.",
   },
 ];
 

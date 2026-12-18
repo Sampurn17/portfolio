@@ -226,12 +226,12 @@ export function FallingCharacter() {
             (approach.scroll - scroll) / 100,
           )));
           const lift = Math.sin(progress * Math.PI * 4);
-          const outsideTurn = Math.min(180, viewportWidth * 0.125) * clamp((crossTrack - 0.5) / 0.19, -1, 1);
+          const outsideTurn = Math.min(120, viewportWidth * 0.085) * clamp((crossTrack - 0.5) / 0.19, -1, 1);
           pose = {
             x: mix(pose.x, x + outsideTurn, blend),
             y: mix(pose.y, viewportHeight * 0.52 + lift * 27, blend),
             scale: mix(pose.scale, pose.scale * (0.9 + lift * 0.09 + tumble * 0.18), blend),
-            angle: mix(pose.angle, bank * 0.63 + lift * 8 + tumble * 12, blend),
+            angle: mix(pose.angle, bank * 0.45 + lift * 6 + tumble * 10, blend),
           };
         }
       }
