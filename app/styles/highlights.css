@@ -15,70 +15,33 @@
   color: var(--accent);
 }
 
-.highlights-grid {
+.leadership-list {
+  margin: clamp(24px, 3.5vw, 42px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px dashed #698ba866;
+}
+
+.leadership-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 2.6vw, 30px);
-  margin-top: clamp(22px, 3vw, 38px);
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px 24px;
+  align-items: start;
+  padding-block: clamp(20px, 2.8vw, 30px);
+  border-bottom: 1px dashed #698ba866;
 }
 
-.highlight-card {
-  --card-accent: #f5ca62;
-  position: relative;
-  overflow: hidden;
-  padding: 26px 22px 22px;
-  background: #fffdf6;
-  border: 1px solid #698ba855;
-  border-radius: 6px;
-  box-shadow:
-    0 2px 0 #fff8,
-    0 15px 30px #23476423,
-    0 30px 56px #3a638514;
-  transform: rotate(-1.2deg);
-  transition: transform 240ms cubic-bezier(.22, .68, .35, 1), box-shadow 240ms ease;
-}
-
-.highlight-card:nth-child(even) {
-  transform: rotate(1deg);
-}
-
-.highlight-card[data-accent="yellow"] {
-  --card-accent: #f5ca62;
-}
-
-.highlight-card[data-accent="blue"] {
-  --card-accent: #b8d1ee;
-}
-
-.highlight-card[data-accent="accent"] {
-  --card-accent: var(--accent-tint);
-}
-
-.highlight-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 6px;
-  background: repeating-linear-gradient(
-    -45deg,
-    #19364d 0 8px,
-    transparent 8px 14px,
-    var(--card-accent) 14px 22px,
-    transparent 22px 28px
-  );
-  opacity: 0.9;
-}
-
-.highlight-card:hover {
-  transform: rotate(0deg) translateY(-4px);
-  box-shadow:
-    0 2px 0 #fff8,
-    0 20px 36px #2347642e,
-    0 36px 64px #3a63851c;
+.leadership-index {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding-top: 4px;
 }
 
 .highlight-role {
-  margin: 2px 0 10px;
+  margin: 0 0 6px;
   color: #425e74;
   font-family: var(--mono);
   font-size: 0.76rem;
@@ -96,27 +59,15 @@
 
 .highlight-detail {
   margin: 0;
+  max-width: 58ch;
   color: #425e74;
   font-size: clamp(14px, 1.3vw, 16px);
   line-height: 1.5;
 }
 
-@media (max-width: 760px) {
-  .highlights-grid {
+@media (max-width: 600px) {
+  .leadership-row {
     grid-template-columns: 1fr;
-  }
-
-  .highlight-card,
-  .highlight-card:nth-child(even) {
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .highlight-card,
-  .highlight-card:nth-child(even),
-  .highlight-card:hover {
-    transform: none;
-    transition: none;
+    gap: 6px;
   }
 }

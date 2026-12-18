@@ -98,9 +98,9 @@ export function createFallTrajectory({
   add(118, seatX + viewportWidth * 0.055, seatBottom - 63, 0.88, -10);
   add(aboutBeat,
     viewportWidth * (mobile ? 0.87 : 0.81), viewportHeight * (mobile ? 0.57 : 0.69), airScale * 1.25, -13);
-  add(workBeat, viewportWidth * 0.89, viewportHeight * (mobile ? 0.26 : 0.31), airScale * 1.1, 10);
+  add(workBeat, viewportWidth * 0.89, viewportHeight * (mobile ? 0.34 : 0.42), airScale * 1.1, 10);
   add(mix(workBeat, experienceBeat, 0.56),
-    viewportWidth * 0.90, viewportHeight * (mobile ? 0.36 : 0.39), airScale * 1.07, -4);
+    viewportWidth * 0.90, viewportHeight * (mobile ? 0.42 : 0.48), airScale * 1.07, -4);
   add(experienceBeat,
     viewportWidth * (mobile ? 0.91 : 0.87), viewportHeight * 0.53, airScale * 0.91, -12);
   add(Math.min(contactBeat, approachAt - 72),

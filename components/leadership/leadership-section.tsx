@@ -1,8 +1,6 @@
 import { leadership } from "../../content/portfolio";
 import { SectionTitle } from "../shared/section-title";
 
-const accents = ["yellow", "blue", "accent"] as const;
-
 export function LeadershipSection() {
   return (
     <section className="highlights wrap" id="leadership" aria-labelledby="leadership-title">
@@ -13,19 +11,18 @@ export function LeadershipSection() {
         </div>
       </header>
 
-      <div className="highlights-grid">
+      <ol className="leadership-list">
         {leadership.map((item, index) => (
-          <article
-            className="highlight-card"
-            data-accent={accents[index % accents.length]}
-            key={item.title}
-          >
-            <p className="highlight-role">{item.role}</p>
-            <h3 className="highlight-title">{item.title}</h3>
-            <p className="highlight-detail">{item.detail}</p>
-          </article>
+          <li className="leadership-row" key={item.title}>
+            <span className="leadership-index" aria-hidden="true">0{index + 1}</span>
+            <div className="leadership-body">
+              <p className="highlight-role">{item.role}</p>
+              <h3 className="highlight-title">{item.title}</h3>
+              <p className="highlight-detail">{item.detail}</p>
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }

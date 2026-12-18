@@ -48,9 +48,9 @@ export default function Home() {
           <AboutSection />
           <WorkSection />
           <StackSection />
+          <ExperienceRoute />
           <LeadershipSection />
           <AchievementsSection />
-          <ExperienceRoute />
         </div>
       </main>
 

@@ -1,30 +1,52 @@
+import type { CSSProperties } from "react";
 import { achievements } from "../../content/portfolio";
 import { SectionTitle } from "../shared/section-title";
 
-const accents = ["blue", "accent", "yellow"] as const;
+const width = 1000;
+const height = 1080;
+const waypoints = [
+  { x: 790, y: 180 },
+  { x: 230, y: 540 },
+  { x: 730, y: 900 },
+];
+const route =
+  "M650 0C690 70 790 94 790 180C790 350 230 370 230 540C230 710 730 730 730 900C730 978 640 1030 520 1080";
 
 export function AchievementsSection() {
   return (
-    <section className="highlights wrap" id="achievements" aria-labelledby="achievements-title">
-      <header className="section-heading">
-        <div>
-          <p className="section-label" data-text-reveal="copy">Achievements</p>
-          <SectionTitle id="achievements-title" lines={[{ text: "Things I" }, { text: "won", accent: "." }]} />
-        </div>
+    <section className="experience wrap" id="achievements" aria-labelledby="achievements-title">
+      <header>
+        <p className="section-label" data-text-reveal="copy">Achievements</p>
+        <SectionTitle id="achievements-title" lines={[{ text: "Key" }, { text: "milestones", accent: "." }]} />
       </header>
 
-      <div className="highlights-grid">
-        {achievements.map((item, index) => (
-          <article
-            className="highlight-card"
-            data-accent={accents[index % accents.length]}
-            key={item.title}
-          >
-            <p className="highlight-role">{item.role}</p>
-            <h3 className="highlight-title">{item.title}</h3>
-            <p className="highlight-detail">{item.detail}</p>
-          </article>
-        ))}
+      <div className="experience-map">
+        <svg className="experience-map-svg" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" aria-hidden="true" fill="none">
+          <path className="experience-track" d={route} vectorEffect="non-scaling-stroke" />
+        </svg>
+        <div className="experience-plane" aria-hidden="true">
+          <svg viewBox="0 0 32 32" strokeLinecap="round" strokeLinejoin="round">
+            <path fill="#fffdf3" d="M29 14.2a2 2 0 0 1 0 3.6l-8 .5-7 11.2h-3l3.8-11-7-.4-3.3 4.4H2l1.8-6.5L2 9.5h2.5l3.3 4.4 7-.4-3.8-11h3l7 11.2Z" />
+            <path fill="none" d="M26.3 15.3v1.4" />
+          </svg>
+        </div>
+
+        <ol className="experience-stops">
+          {achievements.map((item, index) => (
+            <li
+              className="experience-stop"
+              key={item.title}
+              style={{ "--stop-offset": 1 - waypoints[index].x / width } as CSSProperties}
+            >
+              <span className="experience-waypoint" aria-hidden="true" />
+              <article className="experience-entry">
+                <p className="experience-period">{item.role}</p>
+                <h3>{item.title}</h3>
+                <p className="experience-detail">{item.detail}</p>
+              </article>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
