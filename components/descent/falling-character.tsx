@@ -183,7 +183,17 @@ export function FallingCharacter() {
       const contacted = scroll >= impact.scroll;
       const rebound = clamp((scroll - impact.scroll) / 68);
       const bounce = Math.sin(rebound * Math.PI) * (1 - rebound);
-      const artwork = artworkAt(cues, scroll);
+      let artwork = artworkAt(cues, scroll);
+      if (routePoint && routePoint.progress > 0 && routePoint.progress < 1 && scroll < approach.scroll) {
+        const cycle = [2, 7, 6];
+        const phase = (routePoint.progress * 3) % cycle.length;
+        const idx = Math.floor(phase);
+        artwork = {
+          from: cycle[idx],
+          to: cycle[(idx + 1) % cycle.length],
+          progress: smoothstep(phase - idx),
+        };
+      }
       const before = poses[artwork.from];
       const after = poses[artwork.to];
       const tumble = mix(Number(before.name === "tumble"), Number(after.name === "tumble"), artwork.progress);

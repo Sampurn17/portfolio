@@ -107,10 +107,10 @@ export function createFallTrajectory({
       for (let i = 1; i <= count; i++) {
         const s = mix(prev.scroll, at, i / (count + 1));
         const even = weaveStep % 2 === 0;
-        const wx = viewportWidth * (mobile ? (even ? 0.85 : 0.5) : (even ? 0.82 : 0.35));
-        const wy = viewportHeight * (0.35 + ((weaveStep % 3) * 0.12));
-        const wScale = airScale * (even ? 1.02 : 0.96);
-        const wAngle = even ? -12 : 12;
+        const wx = viewportWidth * (mobile ? 0.86 : (even ? 0.90 : 0.86));
+        const wy = viewportHeight * (0.42 + ((weaveStep % 3) * 0.08));
+        const wScale = airScale * (even ? 1.02 : 0.97);
+        const wAngle = even ? -10 : 8;
         weaveStep++;
         add(s, wx, wy, wScale, wAngle);
       }
@@ -122,17 +122,17 @@ export function createFallTrajectory({
     viewportWidth * (mobile ? 0.87 : 0.81), viewportHeight * (mobile ? 0.57 : 0.69), airScale * 1.12, -13);
   addWeave(workBeat, viewportWidth * 0.89, viewportHeight * (mobile ? 0.34 : 0.42), airScale * 1.05, 10);
   addWeave(experienceBeat,
-    viewportWidth * (mobile ? 0.91 : 0.87), viewportHeight * 0.53, airScale * 0.98, -12);
+    viewportWidth * (mobile ? 0.90 : 0.87), viewportHeight * 0.53, airScale * 0.98, -12);
   if (sectionTops.leadership !== undefined) {
-    addWeave(Math.min(sectionTops.leadership - viewportHeight * 0.25, approachAt - 120),
-      viewportWidth * (mobile ? 0.5 : 0.35), viewportHeight * 0.44, airScale * 1.03, 12);
+    addWeave(sectionTops.leadership - viewportHeight * 0.25,
+      viewportWidth * (mobile ? 0.86 : 0.88), viewportHeight * 0.46, airScale * 1.02, 8);
   }
   if (sectionTops.achievements !== undefined) {
-    addWeave(Math.min(sectionTops.achievements - viewportHeight * 0.25, approachAt - 90),
-      viewportWidth * (mobile ? 0.85 : 0.82), viewportHeight * 0.5, airScale * 0.99, -12);
+    addWeave(sectionTops.achievements - viewportHeight * 0.25,
+      viewportWidth * (mobile ? 0.86 : 0.89), viewportHeight * 0.5, airScale * 0.99, -10);
   }
   addWeave(Math.min(contactBeat, approachAt - 72),
-    viewportWidth * (mobile ? 0.82 : 0.58), viewportHeight * 0.51, airScale * 1.04, 14);
+    viewportWidth * (mobile ? 0.84 : 0.78), viewportHeight * 0.51, airScale * 1.04, 12);
   add(approachAt, floorX + (mobile ? 22 : 38),
     Math.min(viewportHeight * 0.53, floorY - impactAt - 54), landingScale * 0.92, -9);
 
