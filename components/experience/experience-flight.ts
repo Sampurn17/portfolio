@@ -1,10 +1,15 @@
 import { experiencePath, experiencePathSize, experienceWaypoints, mobileRouteInset } from "./experience-path";
 
-export function createExperienceFlight(
-  map: HTMLElement,
-  waypoints: readonly { x: number; y: number }[] = experienceWaypoints,
-  pathSize: { width: number; height: number } = experiencePathSize,
-) {
+export type FlightRouteConfig = {
+  pathSize?: { width: number; height: number };
+  waypoints?: readonly { x: number; y: number }[];
+  getPath?: (width: number, height: number, mobile?: boolean) => string;
+};
+
+export function createExperienceFlight(map: HTMLElement, config: FlightRouteConfig = {}) {
+  const pathSize = config.pathSize ?? experiencePathSize;
+  const waypoints = config.waypoints ?? experienceWaypoints;
+  const getPath = config.getPath ?? experiencePath;
   const svg = map.querySelector<SVGSVGElement>(".experience-map-svg");
   const track = svg?.querySelector<SVGPathElement>(".experience-track");
   const reveal = svg?.querySelector<SVGPathElement>(".experience-route-reveal");
@@ -43,7 +48,7 @@ export function createExperienceFlight(
       // Draw in CSS pixels so the plane and stroke share the same arc length,
       // including around loops and when the route narrows on mobile.
       mobile = mobileLayout.matches;
-      const path = experiencePath(width, height, mobile);
+      const path = getPath(width, height, mobile);
       svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
       track.setAttribute("d", path);
       trace.setAttribute("d", path);

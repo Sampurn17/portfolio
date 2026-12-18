@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { portrait } from "../../content/portfolio";
 import { createExperienceFlight } from "../experience/experience-flight";
+import { milestonesPath, milestonesPathSize, milestonesWaypoints } from "../achievements/achievements-section";
 import {
   baselineOffset,
   bendAt,
@@ -46,6 +47,12 @@ export function FallingCharacter() {
     const touch = window.matchMedia("(pointer: coarse)");
     const map = experience.querySelector<HTMLElement>(".experience-map");
     const route = map && createExperienceFlight(map);
+    const milestonesMap = achievements?.querySelector<HTMLElement>(".experience-map");
+    const milestonesRoute = milestonesMap && createExperienceFlight(milestonesMap, {
+      pathSize: milestonesPathSize,
+      waypoints: milestonesWaypoints,
+      getPath: milestonesPath,
+    });
     const images = new Map<string, HTMLImageElement>();
     const art = poses.map(({ src }) => {
       if (!src) return seated;
@@ -60,6 +67,7 @@ export function FallingCharacter() {
     const artworkImages = [seated, ...images.values()];
     const silhouette = new Path2D(seatedCutout);
     let routeBounds: ReturnType<NonNullable<typeof route>["measure"]> | undefined;
+    let milestonesBounds: ReturnType<NonNullable<typeof milestonesRoute>["measure"]> | undefined;
     let flight: Flight | null = null;
     let frame = 0;
     let measurementFrame = 0;
@@ -75,7 +83,9 @@ export function FallingCharacter() {
     const reset = () => {
       flight = null;
       routeBounds = undefined;
+      milestonesBounds = undefined;
       route?.clear();
+      milestonesRoute?.clear();
       cancelAnimationFrame(frame);
       frame = 0;
       landing.hidden = true;
@@ -93,6 +103,7 @@ export function FallingCharacter() {
 
       const viewportHeight = window.innerHeight;
       routeBounds = route?.measure(viewportHeight);
+      milestonesBounds = milestonesRoute?.measure(viewportHeight);
       images.forEach((image, src) => {
         if (!image.getAttribute("src")) image.src = src;
       });
@@ -162,6 +173,7 @@ export function FallingCharacter() {
       const moving = Math.abs(target - current) >= 0.42 || Math.abs(scrollSpeed) > 0.015;
       const visible = target > 30;
       const routePoint = routeBounds ? route?.draw(visible ? current : target) : undefined;
+      const milestonesPoint = milestonesBounds ? milestonesRoute?.draw(visible ? current : target) : undefined;
       if (!flight) {
         if (moving) schedule();
         return;
@@ -183,17 +195,7 @@ export function FallingCharacter() {
       const contacted = scroll >= impact.scroll;
       const rebound = clamp((scroll - impact.scroll) / 68);
       const bounce = Math.sin(rebound * Math.PI) * (1 - rebound);
-      let artwork = artworkAt(cues, scroll);
-      if (routePoint && routePoint.progress > 0 && routePoint.progress < 1 && scroll < approach.scroll) {
-        const cycle = [2, 7, 6];
-        const phase = (routePoint.progress * 3) % cycle.length;
-        const idx = Math.floor(phase);
-        artwork = {
-          from: cycle[idx],
-          to: cycle[(idx + 1) % cycle.length],
-          progress: smoothstep(phase - idx),
-        };
-      }
+      const artwork = artworkAt(cues, scroll);
       const before = poses[artwork.from];
       const after = poses[artwork.to];
       const tumble = mix(Number(before.name === "tumble"), Number(after.name === "tumble"), artwork.progress);
@@ -211,11 +213,16 @@ export function FallingCharacter() {
         };
       } else {
         pose = glide(beats, scroll);
-        if (routePoint && routeBounds && routePoint.progress > 0 && routePoint.progress < 1) {
-          const { progress, bank, x, crossTrack } = routePoint;
+        const activeRoute = routePoint && routeBounds && routePoint.progress > 0 && routePoint.progress < 1
+          ? { point: routePoint, bounds: routeBounds }
+          : milestonesPoint && milestonesBounds && milestonesPoint.progress > 0 && milestonesPoint.progress < 1
+            ? { point: milestonesPoint, bounds: milestonesBounds }
+            : null;
+        if (activeRoute) {
+          const { progress, bank, x, crossTrack } = activeRoute.point;
           const blend = smoothstep(clamp(Math.min(
-            (scroll - routeBounds.start) / 140,
-            (routeBounds.end - scroll) / 92,
+            (scroll - activeRoute.bounds.start) / 140,
+            (activeRoute.bounds.end - scroll) / 92,
             (approach.scroll - scroll) / 100,
           )));
           const lift = Math.sin(progress * Math.PI * 4);
@@ -322,6 +329,7 @@ export function FallingCharacter() {
     resize.observe(work);
     resize.observe(about);
     resize.observe(experience);
+    if (achievements) resize.observe(achievements);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", scheduleMeasurement);
     motion.addEventListener("change", measure);
