@@ -10,8 +10,8 @@ export function ExperienceRoute() {
   return (
     <section className="experience wrap" id="experience" aria-labelledby="experience-title">
       <header>
-        <p className="section-label" data-text-reveal="copy">Education &amp; milestones</p>
-        <SectionTitle id="experience-title" lines={[{ text: "Education &" }, { text: "milestones", accent: "." }]} />
+        <p className="section-label" data-text-reveal="copy">Journey</p>
+        <SectionTitle id="experience-title" lines={[{ text: "The" }, { text: "journey", accent: "." }]} />
       </header>
 
       <div className="experience-map">

@@ -118,7 +118,7 @@
 .experience-word > span { display: block; }
 .experience-place { margin-top: 8px; font-size: clamp(17px, 2vw, 22px); font-weight: 700; }
 .experience-detail {
-  max-width: 40ch;
+  max-width: 46ch;
   margin-top: 8px;
   color: var(--flight-muted);
   font-size: clamp(15px, 1.45vw, 18px);

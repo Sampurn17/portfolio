@@ -1,8 +1,10 @@
 import { AboutSection } from "../components/about/about-section";
+import { AchievementsSection } from "../components/achievements/achievements-section";
 import { ContactFooter } from "../components/contact/contact-footer";
 import { FallingCharacter } from "../components/descent/falling-character";
 import { ExperienceRoute } from "../components/experience/experience-route";
 import { HeroSection } from "../components/hero/hero-section";
+import { LeadershipSection } from "../components/leadership/leadership-section";
 import { Icon } from "../components/shared/icon";
 import { TextReveals } from "../components/shared/text-reveals";
 import { StackSection } from "../components/stack/stack-section";
@@ -19,7 +21,7 @@ export default function Home() {
           <a href="#about">About</a>
           <a href="#work">Work</a>
           <a href="#stack">Stack</a>
-          <a href="#experience">Education</a>
+          <a href="#experience">Journey</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
@@ -46,6 +48,8 @@ export default function Home() {
           <AboutSection />
           <WorkSection />
           <StackSection />
+          <LeadershipSection />
+          <AchievementsSection />
           <ExperienceRoute />
         </div>
       </main>

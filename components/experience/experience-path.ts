@@ -1,15 +1,13 @@
-export const experiencePathSize = { width: 1000, height: 1080 };
+export const experiencePathSize = { width: 1000, height: 760 };
 export const experienceWaypoints = [
-  { x: 790, y: 180 },
-  { x: 230, y: 540 },
-  { x: 730, y: 900 },
+  { x: 790, y: 190 },
+  { x: 230, y: 570 },
 ];
 
 const curves = [
-  [690, 70, 790, 94, 790, 180],
-  [790, 350, 230, 370, 230, 540],
-  [230, 710, 730, 730, 730, 900],
-  [730, 978, 640, 1030, 520, 1080],
+  [690, 70, 790, 100, 790, 190],
+  [790, 370, 230, 390, 230, 570],
+  [230, 665, 360, 715, 520, 760],
 ];
 
 export const mobileRouteInset = 23;

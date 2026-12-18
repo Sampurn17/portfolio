@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "./styles/globals.css";
 import "./styles/projects.css";
 import "./styles/stack.css";
+import "./styles/highlights.css";
 import "./styles/sky.css";
 import "./styles/experience.css";
 import "./styles/fall.css";

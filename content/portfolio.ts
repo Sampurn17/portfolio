@@ -73,24 +73,56 @@ export const projects: readonly Project[] = [
 
 export const experience = [
   {
+    period: "Aug 2025 – Oct 2025",
+    title: "ModelSuite.ai",
+    place: "AI Software Development Engineer Intern · Remote",
+    detail: "Cut p95 AI workflow latency from 4.8s to 2.3s and token costs ~25%. LLM tagging and routing cut agency review time ~35% across 15+ creator accounts.",
+  },
+  {
     period: "2023 – 2027",
     title: "Indian Institute of Information Technology, Una",
     place: "B.Tech in Electronics & Communication Engineering",
-    detail: "CGPA: 7.25",
-  },
-  {
-    period: "2026",
-    title: "DSA & Hackathon",
-    place: "LeetCode · Adobe",
-    detail: "400+ DSA problems solved · Adobe University Hackathon Round 2 (top 26%)",
-  },
-  {
-    period: "2023",
-    title: "JEE Main",
-    place: "National Testing Agency",
-    detail: "95.88 percentile (top 4.1% among 1.3M+ candidates)",
+    detail: "Admitted via JEE Main 2023 (95.88 percentile, top 4.1% of 1.3M+ candidates)",
   },
 ] as const;
+
+export type HighlightItem = {
+  role: string;
+  title: string;
+  detail: string;
+};
+
+export const leadership: readonly HighlightItem[] = [
+  {
+    role: "Event Coordinator",
+    title: "Innovation Expo",
+    detail: "Project exhibition. 120+ online registrations, 60+ participants in the offline round (20+ school students, plus teams from other colleges).",
+  },
+  {
+    role: "Event Coordinator",
+    title: "Ard-win-o",
+    detail: "Arduino debugging contest. Coordinated 200+ participants across multiple rounds.",
+  },
+];
+
+export const achievements: readonly HighlightItem[] = [
+  {
+    role: "Hackathon",
+    title: "3rd Place",
+    // Add what you built for the hackathon here.
+    detail: "IIIT Una intra college hackathon, 2024.",
+  },
+  {
+    role: "Hackathon",
+    title: "Adobe University Hackathon",
+    detail: "Reached Round 2, top 26%.",
+  },
+  {
+    role: "Problem Solving",
+    title: "400+ DSA problems",
+    detail: "Solved on LeetCode.",
+  },
+];
 
 export type TechStackItem = {
   name: string;
